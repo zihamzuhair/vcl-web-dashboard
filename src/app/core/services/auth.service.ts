@@ -1,318 +1,294 @@
-import { Injectable, signal } from '@angular/core';
-import { User } from '../models/user.model';
+import { Injectable, Signal, inject, signal } from '@angular/core';
+import { HttpClient, HttpContext, HttpRequest } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { Observable, catchError, finalize, map, of, shareReplay, tap, throwError } from 'rxjs';
+import { environment } from '@env/environment';
+import { User } from '@core/models/user.model';
+import { AuthResult, TokenPair } from '@core/models/auth.model';
+import { withSkipAuthContext } from '../interceptors/auth-interceptor.context';
+import { AuthStorageService, StoredAuthState } from './auth-storage.service';
 
-interface AuthResponse {
+interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
-  user?: User;
-}
-
-interface StoredUser {
-  user: User;
-  token: string;
-  timestamp: number;
+  data?: T;
+  correlationId?: string;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly STORAGE_KEY = 'auth_user';
-  private readonly USERS_KEY = 'registered_users';
-  
+  private readonly apiBase = environment.apiUrl.replace(/\/$/, '');
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  private readonly storage = inject(AuthStorageService);
+
   private currentUserSignal = signal<User | null>(null);
   private isAuthenticatedSignal = signal<boolean>(false);
 
-  // Mock users for testing (passwords are shown in comments)
-  private readonly MOCK_USERS: Array<User & { password: string }> = [
-    {
-      id: '1',
-      name: 'Admin User',
-      email: 'admin@dashboard.com',
-      password: 'Admin123!',
-      avatar: 'https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff',
-      role: 'admin'
-    },
-    {
-      id: '2',
-      name: 'John Doe',
-      email: 'john@example.com',
-      password: 'John123!',
-      avatar: 'https://ui-avatars.com/api/?name=John+Doe&background=10b981&color=fff',
-      role: 'user'
-    },
-    {
-      id: '3',
-      name: 'Jane Smith',
-      email: 'jane@example.com',
-      password: 'Jane123!',
-      avatar: 'https://ui-avatars.com/api/?name=Jane+Smith&background=f59e0b&color=fff',
-      role: 'user'
-    },
-    {
-      id: '4',
-      name: 'Demo User',
-      email: 'demo@example.com',
-      password: 'Demo123!',
-      avatar: 'https://ui-avatars.com/api/?name=Demo+User&background=8b5cf6&color=fff',
-      role: 'admin'
-    }
-  ];
+  private tokens: TokenPair | null = null;
+  private rememberMe = false;
+  private refreshRequest$?: Observable<TokenPair>;
 
   constructor() {
-    this.initializeMockUsers();
-    this.loadUserFromStorage();
+    this.restoreFromStorage();
   }
 
-  /**
-   * Initialize mock users in localStorage if not already present
-   */
-  private initializeMockUsers(): void {
-    const existingUsers = this.getRegisteredUsers();
-    
-    // If no users exist, populate with mock users
-    if (existingUsers.length === 0) {
-      const users = this.MOCK_USERS.map(({ password, ...user }) => user);
-      this.saveRegisteredUsers(users);
-      console.log('Mock users initialized. Available credentials:', this.MOCK_USERS.map(u => ({
-        email: u.email,
-        password: u.password
-      })));
-    }
-  }
-
-  get currentUser() {
+  get currentUser(): Signal<User | null> {
     return this.currentUserSignal.asReadonly();
   }
 
-  get isAuthenticated() {
+  get isAuthenticated(): Signal<boolean> {
     return this.isAuthenticatedSignal.asReadonly();
   }
 
-  /**
-   * Load user from localStorage on service initialization
-   */
-  private loadUserFromStorage(): void {
-    try {
-      const stored = localStorage.getItem(this.STORAGE_KEY);
-      if (stored) {
-        const data: StoredUser = JSON.parse(stored);
-        // Check if session is still valid (e.g., within 24 hours)
-        const isValid = Date.now() - data.timestamp < 24 * 60 * 60 * 1000;
-        
-        if (isValid && data.user) {
-          this.currentUserSignal.set(data.user);
-          this.isAuthenticatedSignal.set(true);
-        } else {
-          // Clear expired session
-          localStorage.removeItem(this.STORAGE_KEY);
-        }
-      }
-    } catch (error) {
-      console.error('Error loading user from storage:', error);
-      localStorage.removeItem(this.STORAGE_KEY);
-    }
-  }
-
-  /**
-   * Save user to localStorage
-   */
-  private saveUserToStorage(user: User, rememberMe: boolean): void {
-    if (rememberMe) {
-      const data: StoredUser = {
-        user,
-        token: this.generateMockToken(),
-        timestamp: Date.now()
-      };
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
-    } else {
-      // Use sessionStorage for temporary session
-      const data: StoredUser = {
-        user,
-        token: this.generateMockToken(),
-        timestamp: Date.now()
-      };
-      sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
-    }
-  }
-
-  /**
-   * Generate a mock authentication token
-   */
-  private generateMockToken(): string {
-    return 'mock_token_' + Math.random().toString(36).substring(2, 15);
-  }
-
-  /**
-   * Get registered users from localStorage
-   */
-  private getRegisteredUsers(): User[] {
-    try {
-      const stored = localStorage.getItem(this.USERS_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch (error) {
-      console.error('Error reading registered users:', error);
-      return [];
-    }
-  }
-
-  /**
-   * Save registered users to localStorage
-   */
-  private saveRegisteredUsers(users: User[]): void {
-    try {
-      localStorage.setItem(this.USERS_KEY, JSON.stringify(users));
-    } catch (error) {
-      console.error('Error saving registered users:', error);
-    }
-  }
-
-  /**
-   * Check if email already exists
-   */
-  checkEmailExists(email: string): boolean {
-    const users = this.getRegisteredUsers();
-    return users.some(user => user.email.toLowerCase() === email.toLowerCase());
-  }
-
-  /**
-   * Login user
-   */
-  login(email: string, password: string, rememberMe: boolean = false): AuthResponse {
-    // Check against mock users first
-    const mockUser = this.MOCK_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
-    
-    if (mockUser && mockUser.password === password) {
-      const { password: _, ...userWithoutPassword } = mockUser;
-      this.currentUserSignal.set(userWithoutPassword);
-      this.isAuthenticatedSignal.set(true);
-      this.saveUserToStorage(userWithoutPassword, rememberMe);
-      
-      return {
-        success: true,
-        message: 'Login successful',
-        user: userWithoutPassword
-      };
-    }
-
-    // Check against registered users (from signup)
-    const users = this.getRegisteredUsers();
-    const registeredUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-
-    if (registeredUser) {
-      // For registered users, accept any non-empty password (since we don't store hashed passwords in this mock)
-      if (password) {
-        this.currentUserSignal.set(registeredUser);
-        this.isAuthenticatedSignal.set(true);
-        this.saveUserToStorage(registeredUser, rememberMe);
-        
-        return {
-          success: true,
-          message: 'Login successful',
-          user: registeredUser
-        };
-      }
-    }
-
-    return {
-      success: false,
-      message: 'Invalid email or password'
+  login(email: string, password: string, rememberMe: boolean): Observable<User> {
+    const payload = {
+      emailOrUsername: email.trim().toLowerCase(),
+      password: password.trim()
     };
+
+    return this.http
+      .post<ApiResponse<AuthResult>>(`${this.apiBase}/auth/login`, payload, { context: this.withSkipAuth() })
+      .pipe(
+        map(response => this.unwrapResponse(response, 'Unable to login.')),
+        tap(result => this.handleAuthSuccess(result, rememberMe)),
+        map(() => this.currentUserSignal() as User)
+      );
   }
 
-  /**
-   * Sign up new user
-   */
-  signup(name: string, email: string, password: string): AuthResponse {
-    // Check if email already exists
-    if (this.checkEmailExists(email)) {
-      return {
-        success: false,
-        message: 'An account with this email already exists'
-      };
+  signup(name: string, email: string, password: string): Observable<User> {
+    const normalizedEmail = email.trim().toLowerCase();
+    const payload = this.buildRegisterPayload(name, normalizedEmail, password);
+
+    return this.http
+      .post<ApiResponse<AuthResult>>(`${this.apiBase}/auth/register`, payload, { context: this.withSkipAuth() })
+      .pipe(
+        map(response => this.unwrapResponse(response, 'Unable to create account.')),
+        tap(result => this.handleAuthSuccess(result, true)),
+        map(() => this.currentUserSignal() as User)
+      );
+  }
+
+  logout(revokeAll = false): Observable<void> {
+    if (!this.tokens) {
+      this.clearAuthState(true);
+      return of(void 0);
     }
 
-    // Validate inputs
-    if (!name || name.trim().length < 2) {
-      return {
-        success: false,
-        message: 'Name must be at least 2 characters'
-      };
+    return this.http
+      .post<ApiResponse<void>>(`${this.apiBase}/auth/logout`, { revokeAll })
+      .pipe(
+        catchError(error => {
+          console.error('Logout failed', error);
+          return of<ApiResponse<void>>({ success: false, message: 'Logout failed' });
+        }),
+        tap(() => this.clearAuthState(true)),
+        map(() => void 0)
+      );
+  }
+
+  requestPasswordReset(email: string): Observable<string> {
+    const payload = {
+      emailOrUsername: email.trim().toLowerCase()
+    };
+
+    return this.http
+      .post<ApiResponse<void>>(`${this.apiBase}/admin/users/forgot-password`, payload, { context: this.withSkipAuth() })
+      .pipe(
+        map(response => response.message ?? 'If the email exists, a password reset link has been sent.'),
+        catchError(error => throwError(() => error))
+      );
+  }
+
+  getAccessToken(): string | null {
+    return this.tokens?.accessToken ?? null;
+  }
+
+  canAttemptRefresh(): boolean {
+    return !!this.tokens?.refreshToken;
+  }
+
+  refreshTokens(): Observable<TokenPair> {
+    if (!this.tokens?.refreshToken) {
+      return throwError(() => new Error('No refresh token available'));
     }
 
-    if (!email || !email.includes('@')) {
-      return {
-        success: false,
-        message: 'Please enter a valid email address'
-      };
+    if (!this.refreshRequest$) {
+      const payload = { refreshToken: this.tokens.refreshToken };
+      this.refreshRequest$ = this.http
+        .post<ApiResponse<TokenPair>>(`${this.apiBase}/auth/refresh`, payload, { context: this.withSkipAuth() })
+        .pipe(
+          map(response => this.unwrapResponse(response, 'Unable to refresh session.')),
+          tap(tokens => this.updateTokens(tokens)),
+          finalize(() => (this.refreshRequest$ = undefined)),
+          shareReplay(1)
+        );
     }
 
-    if (!password || password.length < 8) {
-      return {
-        success: false,
-        message: 'Password must be at least 8 characters'
-      };
+    return this.refreshRequest$;
+  }
+
+  attachToken<T>(req: HttpRequest<T>): HttpRequest<T> {
+    if (!this.shouldAttachToken(req.url)) {
+      return req;
     }
 
-    // Create new user
-    const newUser: User = {
-      id: 'user_' + Date.now(),
-      name: name.trim(),
-      email: email.toLowerCase().trim(),
-      avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=3b82f6&color=fff`,
+    const accessToken = this.getAccessToken();
+    if (!accessToken) {
+      return req;
+    }
+
+    return req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+  }
+
+  forceLogout(redirectToSignin = true): void {
+    this.clearAuthState(false);
+    if (redirectToSignin) {
+      this.router.navigate(['/auth/signin']).catch(() => {});
+    }
+  }
+
+  private handleAuthSuccess(result: AuthResult, remember: boolean): void {
+    const user: User = {
+      id: result.userId.toString(),
+      email: result.email,
+      name: result.username || result.email,
+      username: result.username,
+      avatar: this.buildAvatarUrl(result.username ?? result.email),
       role: 'user'
     };
 
-    // Save to registered users
-    const users = this.getRegisteredUsers();
-    users.push(newUser);
-    this.saveRegisteredUsers(users);
-
-    return {
-      success: true,
-      message: 'Account created successfully',
-      user: newUser
-    };
+    this.tokens = result.tokens;
+    this.rememberMe = remember;
+    this.currentUserSignal.set(user);
+    this.isAuthenticatedSignal.set(true);
+    this.persistAuthState(user, result.tokens, remember);
   }
 
-  /**
-   * Reset password (send reset email)
-   */
-  resetPassword(email: string): AuthResponse {
-    // Check if user exists
-    if (this.checkEmailExists(email)) {
-      // In a real app, this would send an email
-      return {
-        success: true,
-        message: 'Password reset instructions have been sent to your email'
-      };
+  private updateTokens(tokens: TokenPair): void {
+    const user = this.currentUserSignal();
+    if (!user) {
+      return;
     }
 
+    this.tokens = tokens;
+    this.persistAuthState(user, tokens, this.rememberMe);
+  }
+
+  private persistAuthState(user: User, tokens: TokenPair, remember: boolean): void {
+    const payload: StoredAuthState = {
+      user,
+      tokens,
+      remember,
+      storedAt: Date.now()
+    };
+    this.storage.save(payload);
+  }
+
+  private restoreFromStorage(): void {
+    const state = this.storage.load();
+    if (!state) {
+      return;
+    }
+
+    this.tokens = state.tokens;
+    this.rememberMe = state.remember;
+    this.currentUserSignal.set(state.user);
+    this.isAuthenticatedSignal.set(true);
+  }
+
+  private clearAuthState(redirect: boolean): void {
+    this.tokens = null;
+    this.rememberMe = false;
+    this.refreshRequest$ = undefined;
+    this.currentUserSignal.set(null);
+    this.isAuthenticatedSignal.set(false);
+    this.storage.clear();
+
+    if (redirect) {
+      this.router.navigate(['/auth/signin']).catch(() => {});
+    }
+  }
+
+  private shouldAttachToken(url: string): boolean {
+    if (!this.isAuthenticatedSignal()) {
+      return false;
+    }
+
+    const normalizedUrl = this.normalizeUrl(url);
+    if (normalizedUrl.startsWith(this.apiBase)) {
+      return true;
+    }
+
+    const absoluteBase = this.buildAbsoluteApiBase();
+    return absoluteBase ? normalizedUrl.startsWith(absoluteBase) : false;
+  }
+
+  private normalizeUrl(url: string): string {
+    if (url.startsWith('http')) {
+      return url;
+    }
+
+    if (this.apiBase.startsWith('http')) {
+      const origin = this.getWindowOrigin();
+      return origin ? `${origin}${url}` : url;
+    }
+
+    return url;
+  }
+
+  private buildAbsoluteApiBase(): string | null {
+    if (this.apiBase.startsWith('http')) {
+      return this.apiBase;
+    }
+
+    const origin = this.getWindowOrigin();
+    return origin ? `${origin}${this.apiBase}` : null;
+  }
+
+  private getWindowOrigin(): string | null {
+    return typeof window === 'undefined' ? null : window.location.origin;
+  }
+
+  private unwrapResponse<T>(response: ApiResponse<T>, fallbackMessage: string): T {
+    if (response.success && response.data) {
+      return response.data;
+    }
+
+    const message = response.message ?? fallbackMessage;
+    throw new Error(message);
+  }
+
+  private withSkipAuth(): HttpContext {
+    return withSkipAuthContext();
+  }
+
+  private buildRegisterPayload(name: string, email: string, password: string) {
+    const trimmedName = name.trim();
+    const [firstName, ...rest] = trimmedName.split(' ');
+    const lastName = rest.join(' ').trim() || null;
+    const username = trimmedName
+      ? trimmedName.toLowerCase().replace(/\s+/g, '.') + Date.now().toString().slice(-4)
+      : email.split('@')[0];
+
     return {
-      success: false,
-      message: 'No account found with this email address'
+      email,
+      username,
+      password: password.trim(),
+      firstName: firstName || email.split('@')[0],
+      lastName,
+      phoneNumber: null
     };
   }
 
-  /**
-   * Logout user
-   */
-  logout(): void {
-    this.isAuthenticatedSignal.set(false);
-    this.currentUserSignal.set(null);
-    localStorage.removeItem(this.STORAGE_KEY);
-    sessionStorage.removeItem(this.STORAGE_KEY);
-  }
-
-  /**
-   * Clear all auth data (for testing purposes)
-   */
-  clearAllData(): void {
-    localStorage.removeItem(this.STORAGE_KEY);
-    localStorage.removeItem(this.USERS_KEY);
-    sessionStorage.removeItem(this.STORAGE_KEY);
-    this.currentUserSignal.set(null);
-    this.isAuthenticatedSignal.set(false);
+  private buildAvatarUrl(value: string): string {
+    const safeValue = encodeURIComponent(value || 'User');
+    return `https://ui-avatars.com/api/?name=${safeValue}&background=3b82f6&color=fff`;
   }
 }
-

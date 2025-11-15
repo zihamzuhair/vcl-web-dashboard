@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { CheckboxModule } from 'primeng/checkbox';
+import { finalize } from 'rxjs';
 import { AuthService } from '@core/services/auth.service';
 import { passwordMatchValidator } from '@core/validators/password-match.validator';
 import { passwordStrengthValidator } from '@core/validators/password-strength.validator';
@@ -66,19 +67,15 @@ export class SignupComponent implements OnInit {
 
       const { name, email, password } = this.signupForm.value;
 
-      // Simulate API call with timeout
-      setTimeout(() => {
-        const result = this.authService.signup(name, email, password);
-        
-        if (result.success) {
-          // Auto login after successful signup
-          this.authService.login(email, password, false);
-          this.router.navigate(['/dashboard/overview']);
-        } else {
-          this.errorMessage.set(result.message || 'Failed to create account');
-          this.loading.set(false);
+      this.authService.signup(name, email, password).pipe(
+        finalize(() => this.loading.set(false))
+      ).subscribe({
+        next: () => this.router.navigate(['/dashboard/overview']),
+        error: (error) => {
+          const message = error?.error?.message || 'Failed to create account';
+          this.errorMessage.set(message);
         }
-      }, 1000);
+      });
     } else {
       // Mark all fields as touched to show validation errors
       Object.keys(this.signupForm.controls).forEach(key => {

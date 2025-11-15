@@ -8,63 +8,14 @@
   <!-- Stats Cards -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
     <app-stat-card
-      *ngIf="store.stats()?.totalRevenue"
-      [value]="store.stats().totalRevenue.value"
-      [label]="store.stats().totalRevenue.label"
-      [trend]="store.stats().totalRevenue.trend"
-      [trendDirection]="store.stats().totalRevenue.trendDirection"
-      [icon]="store.stats().totalRevenue.icon"
-      [color]="store.stats().totalRevenue.color"
+      *ngFor="let card of store.cards()"
+      [value]="card.value"
+      [label]="card.label"
+      [trend]="card.trend"
+      [trendDirection]="card.trendDirection"
+      [icon]="card.icon"
+      [color]="card.color"
     ></app-stat-card>
-
-    <app-stat-card
-      *ngIf="store.stats()?.totalSales"
-      [value]="store.stats().totalSales.value"
-      [label]="store.stats().totalSales.label"
-      [trend]="store.stats().totalSales.trend"
-      [trendDirection]="store.stats().totalSales.trendDirection"
-      [icon]="store.stats().totalSales.icon"
-      [color]="store.stats().totalSales.color"
-    ></app-stat-card>
-
-    <app-stat-card
-      *ngIf="store.stats()?.activeUsers"
-      [value]="store.stats().activeUsers.value"
-      [label]="store.stats().activeUsers.label"
-      [trend]="store.stats().activeUsers.trend"
-      [trendDirection]="store.stats().activeUsers.trendDirection"
-      [icon]="store.stats().activeUsers.icon"
-      [color]="store.stats().activeUsers.color"
-    ></app-stat-card>
-
-    <app-stat-card
-      *ngIf="store.stats()?.conversionRate"
-      [value]="store.stats().conversionRate.value"
-      [label]="store.stats().conversionRate.label"
-      [trend]="store.stats().conversionRate.trend"
-      [trendDirection]="store.stats().conversionRate.trendDirection"
-      [icon]="store.stats().conversionRate.icon"
-      [color]="store.stats().conversionRate.color"
-    ></app-stat-card>
-  </div>
-
-  <!-- Charts Row -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- Revenue Chart -->
-    <app-chart-widget
-      *ngIf="revenueChartConfig"
-      title="Revenue Overview"
-      [chartConfig]="revenueChartConfig"
-      height="350px"
-    ></app-chart-widget>
-
-    <!-- Sales by Category -->
-    <app-chart-widget
-      *ngIf="salesChartConfig"
-      title="Sales by Category"
-      [chartConfig]="salesChartConfig"
-      height="350px"
-    ></app-chart-widget>
   </div>
 
   <!-- Recent Activities -->

@@ -103,8 +103,6 @@ export class SidebarComponent {
 
   menuItems: MenuItem[] = [
     { label: 'Overview', icon: 'pi-home', route: '/dashboard/overview' },
-    { label: 'Analytics', icon: 'pi-chart-line', route: '/dashboard/analytics' },
-    { label: 'Reports', icon: 'pi-file', route: '/dashboard/reports', badge: 3 },
     { label: 'Settings', icon: 'pi-cog', route: '/dashboard/settings' }
   ];
 

@@ -5,13 +5,14 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import { httpErrorInterceptor } from './core/interceptors/http-error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideExperimentalZonelessChangeDetection(),
     provideRouter(routes),
     provideHttpClient(
-      withInterceptors([httpErrorInterceptor, loadingInterceptor])
+      withInterceptors([authInterceptor, httpErrorInterceptor, loadingInterceptor])
     ),
     provideAnimations()
   ]

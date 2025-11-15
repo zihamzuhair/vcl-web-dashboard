@@ -16,14 +16,6 @@ export const DASHBOARD_ROUTES: Routes = [
         loadComponent: () => import('./pages/overview/overview.component').then(m => m.OverviewComponent)
       },
       {
-        path: 'analytics',
-        loadComponent: () => import('./pages/analytics/analytics.component').then(m => m.AnalyticsComponent)
-      },
-      {
-        path: 'reports',
-        loadComponent: () => import('./pages/reports/reports.component').then(m => m.ReportsComponent)
-      },
-      {
         path: 'settings',
         children: [
           {

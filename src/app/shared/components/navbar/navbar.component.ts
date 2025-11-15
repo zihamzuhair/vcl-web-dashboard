@@ -2,7 +2,6 @@ import { Component, Output, EventEmitter, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
-import { ThemeService } from '@core/services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -34,15 +33,6 @@ import { ThemeService } from '@core/services/theme.service';
             </div>
           </div>
 
-          <!-- Theme Toggle -->
-          <button 
-            (click)="toggleTheme()"
-            class="text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-100"
-            title="Toggle theme"
-          >
-            <i [class]="themeIcon()" class="text-xl"></i>
-          </button>
-
           <!-- Notifications -->
           <button class="text-gray-600 hover:text-gray-900 relative p-2 rounded-lg hover:bg-gray-100">
             <i class="pi pi-bell text-xl"></i>
@@ -60,6 +50,13 @@ import { ThemeService } from '@core/services/theme.service';
               <p class="text-sm font-medium text-gray-900">{{ user()?.name }}</p>
               <p class="text-xs text-gray-500">{{ user()?.role }}</p>
             </div>
+            <button 
+              (click)="logout()"
+              class="text-gray-600 hover:text-red-500 p-2 rounded-lg hover:bg-gray-100"
+              title="Sign out"
+            >
+              <i class="pi pi-sign-out text-xl"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -90,17 +87,13 @@ export class NavbarComponent {
   @Output() toggleSidebar = new EventEmitter<void>();
 
   user = computed(() => this.authService.currentUser());
-  themeIcon = computed(() => 
-    this.themeService.theme() === 'light' ? 'pi pi-moon' : 'pi pi-sun'
-  );
 
   constructor(
-    private authService: AuthService,
-    private themeService: ThemeService
+    private authService: AuthService
   ) {}
 
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
+  logout(): void {
+    this.authService.logout().subscribe();
   }
 }
 

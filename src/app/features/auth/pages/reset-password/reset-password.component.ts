@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
+import { finalize } from 'rxjs';
 import { AuthService } from '@core/services/auth.service';
 
 @Component({
@@ -44,20 +45,18 @@ export class ResetPasswordComponent implements OnInit {
 
       const { email } = this.resetForm.value;
 
-      // Simulate API call with timeout
-      setTimeout(() => {
-        const result = this.authService.resetPassword(email);
-        
-        if (result.success) {
-          this.successMessage.set(
-            result.message || 'Password reset instructions have been sent to your email.'
-          );
+      this.authService.requestPasswordReset(email).pipe(
+        finalize(() => this.loading.set(false))
+      ).subscribe({
+        next: (message) => {
+          this.successMessage.set(message || 'Password reset instructions have been sent to your email.');
           this.resetForm.reset();
-        } else {
-          this.errorMessage.set(result.message || 'Failed to send reset instructions');
+        },
+        error: (error) => {
+          const message = error?.error?.message || 'Failed to send reset instructions';
+          this.errorMessage.set(message);
         }
-        this.loading.set(false);
-      }, 1000);
+      });
     } else {
       // Mark all fields as touched to show validation errors
       Object.keys(this.resetForm.controls).forEach(key => {

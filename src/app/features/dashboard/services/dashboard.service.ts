@@ -1,42 +1,52 @@
-import { Injectable } from '@angular/core';
-import { HttpService } from '@core/services/http.service';
+import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { DashboardStats, Activity } from '@core/models';
+import { HttpService } from '@core/services/http.service';
+import { Activity, ApiResponse, DashboardStats, StatCard } from '@core/models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DashboardService {
-  constructor(private httpService: HttpService) {}
+  private readonly httpService = inject(HttpService);
 
-  getDashboardStats(): Observable<any> {
-    return this.httpService.getDashboardStats();
-  }
-
-  getRevenueChart(): Observable<any> {
-    return this.httpService.getDashboardStats().pipe(
-      map((data: any) => data.revenueChart)
+  getDashboardStats(): Observable<DashboardStats> {
+    return this.httpService.get<ApiResponse<DashboardStats>>('/dashboard/overview').pipe(
+      map(response => this.unwrapResponse(response)),
+      map((data) => ({
+        cards: this.normalizeCards(data.cards),
+        recentActivities: (data.recentActivities ?? []).map(activity => this.mapActivity(activity))
+      }))
     );
   }
 
-  getSalesByCategory(): Observable<any> {
-    return this.httpService.getDashboardStats().pipe(
-      map((data: any) => data.salesByCategory)
-    );
+  private mapActivity(activity: Activity): Activity {
+    return {
+      ...activity,
+      timestamp: new Date(activity.timestamp)
+    };
   }
 
-  getRecentActivities(): Observable<Activity[]> {
-    return this.httpService.getDashboardStats().pipe(
-      map((data: any) => data.recentActivities)
-    );
+  private normalizeCards(cards: StatCard[] | undefined): StatCard[] {
+    if (!cards || !Array.isArray(cards)) {
+      return [];
+    }
+
+    return cards.map(card => ({
+      ...card,
+      label: card.label || 'Stat',
+      trend: card.trend ?? 0,
+      trendDirection: card.trendDirection ?? 'up',
+      icon: card.icon || 'pi-chart-line',
+      color: card.color || '#3b82f6'
+    }));
   }
 
-  getAnalyticsData(): Observable<any> {
-    return this.httpService.getAnalyticsData();
-  }
+  private unwrapResponse(response: ApiResponse<DashboardStats>): DashboardStats {
+    if (response.success && response.data) {
+      return response.data;
+    }
 
-  getReports(): Observable<any> {
-    return this.httpService.getReports();
+    throw new Error(response.message || 'Unable to load dashboard stats.');
   }
 }
 

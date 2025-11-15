@@ -1,25 +1,34 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HttpService {
-  private readonly dataUrl = '/data';
+  private readonly apiBase = environment.apiUrl.replace(/\/$/, '');
+  private readonly http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
-
-  getDashboardStats(): Observable<any> {
-    return this.http.get(`${this.dataUrl}/dashboard-stats.json`);
+  get<T>(path: string, options?: { params?: HttpParams; headers?: HttpHeaders }): Observable<T> {
+    return this.http.get<T>(this.buildUrl(path), options);
   }
 
-  getAnalyticsData(): Observable<any> {
-    return this.http.get(`${this.dataUrl}/analytics-data.json`);
+  post<T>(path: string, body: unknown, options?: { params?: HttpParams; headers?: HttpHeaders }): Observable<T> {
+    return this.http.post<T>(this.buildUrl(path), body, options);
   }
 
-  getReports(): Observable<any> {
-    return this.http.get(`${this.dataUrl}/reports.json`);
+  put<T>(path: string, body: unknown, options?: { params?: HttpParams; headers?: HttpHeaders }): Observable<T> {
+    return this.http.put<T>(this.buildUrl(path), body, options);
+  }
+
+  delete<T>(path: string, options?: { params?: HttpParams; headers?: HttpHeaders }): Observable<T> {
+    return this.http.delete<T>(this.buildUrl(path), options);
+  }
+
+  private buildUrl(path: string): string {
+    const sanitizedPath = path.startsWith('/') ? path : `/${path}`;
+    return `${this.apiBase}${sanitizedPath}`;
   }
 }
 

@@ -5,6 +5,7 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { CheckboxModule } from 'primeng/checkbox';
+import { finalize } from 'rxjs';
 import { AuthService } from '@core/services/auth.service';
 
 @Component({
@@ -53,18 +54,15 @@ export class SigninComponent implements OnInit {
 
       const { email, password, rememberMe } = this.signinForm.value;
 
-      // Simulate API call with timeout
-      setTimeout(() => {
-        const result = this.authService.login(email, password, rememberMe);
-        
-        if (result.success) {
-          // Redirect to return URL or dashboard
-          this.router.navigateByUrl(this.returnUrl);
-        } else {
-          this.errorMessage.set(result.message || 'Invalid email or password');
-          this.loading.set(false);
+      this.authService.login(email, password, rememberMe).pipe(
+        finalize(() => this.loading.set(false))
+      ).subscribe({
+        next: () => this.router.navigateByUrl(this.returnUrl),
+        error: (error) => {
+          const message = error?.error?.message || 'Invalid email or password';
+          this.errorMessage.set(message);
         }
-      }, 1000);
+      });
     } else {
       // Mark all fields as touched to show validation errors
       Object.keys(this.signinForm.controls).forEach(key => {
