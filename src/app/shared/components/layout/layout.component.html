@@ -1,0 +1,17 @@
+<div class="min-h-screen bg-gray-50">
+  <app-navbar (toggleSidebar)="toggleSidebar()"></app-navbar>
+  
+  <div class="flex">
+    <app-sidebar 
+      [isOpen]="sidebarOpen()" 
+      (closeSidebar)="closeSidebar()"
+    ></app-sidebar>
+    
+    <main class="flex-1 p-4 md:p-6 lg:p-8 w-full">
+      <div class="max-w-[1920px] mx-auto">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>
+

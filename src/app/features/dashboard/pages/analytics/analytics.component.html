@@ -1,0 +1,105 @@
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Analytics</h1>
+    <p class="text-gray-600 mt-1">Detailed insights into your traffic and user behavior.</p>
+  </div>
+
+  <!-- Real-time Metrics -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" *ngIf="store.analyticsData()?.realtimeMetrics as metrics">
+    <app-card>
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-2">Active Users</p>
+        <p class="text-3xl font-bold text-blue-600">{{ metrics.activeUsers }}</p>
+        <i class="pi pi-users text-blue-600 text-2xl mt-2"></i>
+      </div>
+    </app-card>
+
+    <app-card>
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-2">Page Views</p>
+        <p class="text-3xl font-bold text-green-600">{{ metrics.pageViews }}</p>
+        <i class="pi pi-eye text-green-600 text-2xl mt-2"></i>
+      </div>
+    </app-card>
+
+    <app-card>
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-2">Avg Session</p>
+        <p class="text-3xl font-bold text-purple-600">{{ metrics.avgSessionDuration }}</p>
+        <i class="pi pi-clock text-purple-600 text-2xl mt-2"></i>
+      </div>
+    </app-card>
+
+    <app-card>
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-2">New Sessions</p>
+        <p class="text-3xl font-bold text-orange-600">{{ metrics.newSessions }}</p>
+        <i class="pi pi-plus-circle text-orange-600 text-2xl mt-2"></i>
+      </div>
+    </app-card>
+  </div>
+
+  <!-- Traffic Overview -->
+  <app-chart-widget
+    *ngIf="trafficChartConfig"
+    title="Traffic Overview"
+    [chartConfig]="trafficChartConfig"
+    height="400px"
+  ></app-chart-widget>
+
+  <!-- Charts Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- User Acquisition -->
+    <app-chart-widget
+      *ngIf="acquisitionChartConfig"
+      title="User Acquisition Sources"
+      [chartConfig]="acquisitionChartConfig"
+      height="350px"
+    ></app-chart-widget>
+
+    <!-- Device Stats -->
+    <app-chart-widget
+      *ngIf="deviceChartConfig"
+      title="Devices"
+      [chartConfig]="deviceChartConfig"
+      height="350px"
+    ></app-chart-widget>
+  </div>
+
+  <!-- Conversion Funnel -->
+  <app-chart-widget
+    *ngIf="funnelChartConfig"
+    title="Conversion Funnel"
+    [chartConfig]="funnelChartConfig"
+    height="350px"
+  ></app-chart-widget>
+
+  <!-- Geographic Data -->
+  <app-card title="Top Countries">
+    <p-table
+      *ngIf="store.analyticsData()?.geographicData"
+      [value]="store.analyticsData().geographicData"
+      [paginator]="false"
+      styleClass="p-datatable-sm"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Country</th>
+          <th>Users</th>
+          <th>Sessions</th>
+          <th>Bounce Rate</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-country>
+        <tr>
+          <td>{{ country.country }}</td>
+          <td>{{ country.users | number }}</td>
+          <td>{{ country.sessions | number }}</td>
+          <td>{{ country.bounceRate }}%</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </app-card>
+</div>
+

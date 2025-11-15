@@ -1,0 +1,164 @@
+<div class="max-w-4xl" @slideInAnimation>
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <nav class="flex items-center text-sm text-gray-600">
+      <a routerLink="/dashboard/settings" class="hover:text-purple-600 transition-colors">
+        <i class="pi pi-arrow-left mr-2"></i>
+        Back to Settings
+      </a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <div class="flex items-center mb-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mr-4">
+        <i class="pi pi-bell text-white text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Notification Settings</h1>
+        <p class="text-gray-600 mt-1">Control how and when you receive notifications</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="space-y-6">
+    
+    <!-- Notification Channels -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Notification Channels</h2>
+        <p class="text-sm text-gray-600 mt-1">Choose how you want to receive notifications</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-envelope text-blue-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Email Notifications</h4>
+                <p class="text-sm text-gray-600">Receive notifications via email</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().emailNotifications"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-bell text-green-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Push Notifications</h4>
+                <p class="text-sm text-gray-600">Receive push notifications in browser</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().pushNotifications"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-mobile text-purple-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">SMS Notifications</h4>
+                <p class="text-sm text-gray-600">Receive important alerts via SMS</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().smsNotifications"></p-inputSwitch>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Preferences -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Report Preferences</h2>
+        <p class="text-sm text-gray-600 mt-1">Configure automated report delivery</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-calendar text-orange-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Weekly Report</h4>
+                <p class="text-sm text-gray-600">Receive weekly summary every Monday</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().weeklyReport"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-chart-bar text-teal-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Monthly Report</h4>
+                <p class="text-sm text-gray-600">Receive monthly analytics report</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().monthlyReport"></p-inputSwitch>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Notifications -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Other Notifications</h2>
+        <p class="text-sm text-gray-600 mt-1">Additional notification preferences</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-star text-yellow-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">New Features</h4>
+                <p class="text-sm text-gray-600">Get notified about new features</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().newFeatures"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-shield text-red-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Security Alerts</h4>
+                <p class="text-sm text-gray-600">Important security notifications</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().securityAlerts"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-megaphone text-pink-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Marketing Emails</h4>
+                <p class="text-sm text-gray-600">Receive promotional content</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().marketingEmails"></p-inputSwitch>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end space-x-3">
+      <app-button variant="secondary" routerLink="/dashboard/settings">
+        <i class="pi pi-times mr-2"></i>Cancel
+      </app-button>
+      <app-button variant="primary" icon="pi-check" (clicked)="saveChanges()">
+        Save Changes
+      </app-button>
+    </div>
+
+  </div>
+</div>
+

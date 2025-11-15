@@ -1,0 +1,99 @@
+{
+  "trafficOverview": {
+    "labels": ["00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+    "datasets": [
+      {
+        "label": "Page Views",
+        "data": [1200, 800, 1500, 3200, 4500, 3800, 4200, 2800],
+        "borderColor": "#3b82f6",
+        "backgroundColor": "rgba(59, 130, 246, 0.1)",
+        "fill": true,
+        "tension": 0.4
+      },
+      {
+        "label": "Unique Visitors",
+        "data": [800, 600, 1100, 2400, 3200, 2800, 3000, 2000],
+        "borderColor": "#10b981",
+        "backgroundColor": "rgba(16, 185, 129, 0.1)",
+        "fill": true,
+        "tension": 0.4
+      }
+    ]
+  },
+  "userAcquisition": {
+    "labels": ["Organic Search", "Direct", "Social Media", "Referral", "Email", "Paid Ads"],
+    "datasets": [
+      {
+        "label": "Users",
+        "data": [4500, 3200, 2800, 1500, 1200, 2100],
+        "backgroundColor": [
+          "#3b82f6",
+          "#10b981",
+          "#f59e0b",
+          "#ef4444",
+          "#8b5cf6",
+          "#06b6d4"
+        ]
+      }
+    ]
+  },
+  "deviceStats": {
+    "labels": ["Desktop", "Mobile", "Tablet"],
+    "datasets": [
+      {
+        "label": "Sessions",
+        "data": [52, 38, 10],
+        "backgroundColor": ["#3b82f6", "#10b981", "#f59e0b"]
+      }
+    ]
+  },
+  "conversionFunnel": {
+    "labels": ["Visits", "Product Views", "Add to Cart", "Checkout", "Purchase"],
+    "datasets": [
+      {
+        "label": "Users",
+        "data": [10000, 6500, 3200, 1800, 950],
+        "backgroundColor": "#3b82f6"
+      }
+    ]
+  },
+  "geographicData": [
+    {
+      "country": "United States",
+      "users": 4500,
+      "sessions": 8200,
+      "bounceRate": 42.5
+    },
+    {
+      "country": "United Kingdom",
+      "users": 2800,
+      "sessions": 5100,
+      "bounceRate": 38.2
+    },
+    {
+      "country": "Canada",
+      "users": 1900,
+      "sessions": 3400,
+      "bounceRate": 45.8
+    },
+    {
+      "country": "Germany",
+      "users": 1500,
+      "sessions": 2700,
+      "bounceRate": 40.1
+    },
+    {
+      "country": "Australia",
+      "users": 1200,
+      "sessions": 2100,
+      "bounceRate": 43.6
+    }
+  ],
+  "realtimeMetrics": {
+    "activeUsers": 1247,
+    "pageViews": 3842,
+    "avgSessionDuration": "3m 24s",
+    "newSessions": 892
+  }
+}
+

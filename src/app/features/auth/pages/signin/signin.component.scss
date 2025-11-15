@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// PrimeNG password component styling
+:host ::ng-deep {
+  .p-password {
+    width: 100%;
+  }
+
+  .p-password input {
+    width: 100%;
+  }
+
+  .p-inputtext.ng-invalid.ng-touched {
+    border-color: #ef4444;
+  }
+
+  .p-checkbox .p-checkbox-box {
+    border-color: #d1d5db;
+  }
+
+  .p-checkbox .p-checkbox-box.p-highlight {
+    background: #3b82f6;
+    border-color: #3b82f6;
+  }
+}
+
+// Custom focus states
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+

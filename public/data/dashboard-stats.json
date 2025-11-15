@@ -1,0 +1,102 @@
+{
+  "totalRevenue": {
+    "value": 248500,
+    "label": "Total Revenue",
+    "trend": 12.5,
+    "trendDirection": "up",
+    "icon": "pi-dollar",
+    "color": "#10b981"
+  },
+  "totalSales": {
+    "value": 1842,
+    "label": "Total Sales",
+    "trend": 8.3,
+    "trendDirection": "up",
+    "icon": "pi-shopping-cart",
+    "color": "#3b82f6"
+  },
+  "activeUsers": {
+    "value": 12567,
+    "label": "Active Users",
+    "trend": 3.2,
+    "trendDirection": "down",
+    "icon": "pi-users",
+    "color": "#8b5cf6"
+  },
+  "conversionRate": {
+    "value": 3.24,
+    "label": "Conversion Rate",
+    "trend": 5.7,
+    "trendDirection": "up",
+    "icon": "pi-percentage",
+    "color": "#f59e0b"
+  },
+  "revenueChart": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "datasets": [
+      {
+        "label": "Revenue",
+        "data": [18500, 22000, 19500, 24000, 26500, 23000, 27500, 29000, 28500, 31000, 33500, 35000],
+        "borderColor": "#3b82f6",
+        "backgroundColor": "rgba(59, 130, 246, 0.1)",
+        "fill": true,
+        "tension": 0.4
+      }
+    ]
+  },
+  "salesByCategory": {
+    "labels": ["Electronics", "Clothing", "Food & Beverage", "Home & Garden", "Sports", "Others"],
+    "datasets": [
+      {
+        "label": "Sales",
+        "data": [35, 25, 15, 12, 8, 5],
+        "backgroundColor": [
+          "#3b82f6",
+          "#10b981",
+          "#f59e0b",
+          "#ef4444",
+          "#8b5cf6",
+          "#6b7280"
+        ]
+      }
+    ]
+  },
+  "recentActivities": [
+    {
+      "id": "1",
+      "user": "John Doe",
+      "action": "Completed purchase of $1,250",
+      "timestamp": "2024-11-14T10:30:00Z",
+      "status": "success"
+    },
+    {
+      "id": "2",
+      "user": "Jane Smith",
+      "action": "New user registration",
+      "timestamp": "2024-11-14T10:15:00Z",
+      "status": "info"
+    },
+    {
+      "id": "3",
+      "user": "Mike Johnson",
+      "action": "Payment failed - retry needed",
+      "timestamp": "2024-11-14T09:45:00Z",
+      "status": "error"
+    },
+    {
+      "id": "4",
+      "user": "Sarah Williams",
+      "action": "Updated profile information",
+      "timestamp": "2024-11-14T09:30:00Z",
+      "status": "info"
+    },
+    {
+      "id": "5",
+      "user": "David Brown",
+      "action": "Cart abandoned - send reminder",
+      "timestamp": "2024-11-14T09:00:00Z",
+      "status": "warning"
+    }
+  ]
+}
+

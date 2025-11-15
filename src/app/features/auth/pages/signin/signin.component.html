@@ -1,0 +1,123 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="text-center">
+    <h2 class="text-2xl font-bold text-gray-900">Welcome Back</h2>
+    <p class="text-gray-600 mt-2">Sign in to your account to continue</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage()" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+    <i class="pi pi-exclamation-circle mr-2"></i>
+    {{ errorMessage() }}
+  </div>
+
+  <!-- Sign In Form -->
+  <form [formGroup]="signinForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    <!-- Email Field -->
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+        Email Address
+      </label>
+      <input
+        id="email"
+        type="email"
+        pInputText
+        formControlName="email"
+        placeholder="you@example.com"
+        class="w-full"
+        [class.ng-invalid]="signinForm.get('email')?.invalid && signinForm.get('email')?.touched"
+      />
+      <div *ngIf="signinForm.get('email')?.invalid && signinForm.get('email')?.touched" class="text-red-600 text-xs mt-1">
+        <span *ngIf="signinForm.get('email')?.errors?.['required']">Email is required</span>
+        <span *ngIf="signinForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div>
+      <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+        Password
+      </label>
+      <p-password
+        id="password"
+        formControlName="password"
+        [toggleMask]="true"
+        [feedback]="false"
+        placeholder="Enter your password"
+        styleClass="w-full"
+        inputStyleClass="w-full"
+        [class.ng-invalid]="signinForm.get('password')?.invalid && signinForm.get('password')?.touched"
+      ></p-password>
+      <div *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.touched" class="text-red-600 text-xs mt-1">
+        <span *ngIf="signinForm.get('password')?.errors?.['required']">Password is required</span>
+      </div>
+    </div>
+
+    <!-- Remember Me & Forgot Password -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <p-checkbox
+          formControlName="rememberMe"
+          [binary]="true"
+          inputId="rememberMe"
+        ></p-checkbox>
+        <label for="rememberMe" class="ml-2 text-sm text-gray-700 cursor-pointer">
+          Remember me
+        </label>
+      </div>
+      <a routerLink="/auth/reset-password" class="text-sm text-blue-600 hover:text-blue-800">
+        Forgot password?
+      </a>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      [disabled]="loading() || signinForm.invalid"
+    >
+      <span *ngIf="!loading()">Sign In</span>
+      <span *ngIf="loading()" class="flex items-center justify-center">
+        <i class="pi pi-spinner pi-spin mr-2"></i>
+        Signing in...
+      </span>
+    </button>
+  </form>
+
+  <!-- Divider -->
+  <div class="relative">
+    <div class="absolute inset-0 flex items-center">
+      <div class="w-full border-t border-gray-300"></div>
+    </div>
+    <div class="relative flex justify-center text-sm">
+      <span class="px-4 bg-white text-gray-500">Or continue with</span>
+    </div>
+  </div>
+
+  <!-- Social Login Buttons -->
+  <div class="grid grid-cols-2 gap-3">
+    <button
+      type="button"
+      class="flex items-center justify-center px-4 py-2.5 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+    >
+      <i class="pi pi-google mr-2 text-red-500"></i>
+      <span class="text-sm font-medium text-gray-700">Google</span>
+    </button>
+    <button
+      type="button"
+      class="flex items-center justify-center px-4 py-2.5 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+    >
+      <i class="pi pi-github mr-2 text-gray-900"></i>
+      <span class="text-sm font-medium text-gray-700">GitHub</span>
+    </button>
+  </div>
+
+  <!-- Sign Up Link -->
+  <div class="text-center text-sm">
+    <span class="text-gray-600">Don't have an account?</span>
+    <a routerLink="/auth/signup" class="text-blue-600 hover:text-blue-800 font-medium ml-1">
+      Sign up
+    </a>
+  </div>
+</div>
+

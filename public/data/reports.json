@@ -1,0 +1,75 @@
+[
+  {
+    "id": "1",
+    "name": "Monthly Sales Report - October 2024",
+    "type": "sales",
+    "generatedDate": "2024-11-01T10:00:00Z",
+    "status": "completed",
+    "size": "2.4 MB",
+    "createdBy": "John Doe"
+  },
+  {
+    "id": "2",
+    "name": "Customer Analytics Q3 2024",
+    "type": "customer",
+    "generatedDate": "2024-10-15T14:30:00Z",
+    "status": "completed",
+    "size": "1.8 MB",
+    "createdBy": "Jane Smith"
+  },
+  {
+    "id": "3",
+    "name": "Financial Summary - September 2024",
+    "type": "financial",
+    "generatedDate": "2024-10-01T09:00:00Z",
+    "status": "completed",
+    "size": "3.1 MB",
+    "createdBy": "Mike Johnson"
+  },
+  {
+    "id": "4",
+    "name": "Website Traffic Analysis - October 2024",
+    "type": "analytics",
+    "generatedDate": "2024-11-14T08:00:00Z",
+    "status": "processing",
+    "size": "0 MB",
+    "createdBy": "Sarah Williams"
+  },
+  {
+    "id": "5",
+    "name": "Sales Performance by Region Q3",
+    "type": "sales",
+    "generatedDate": "2024-10-20T11:45:00Z",
+    "status": "completed",
+    "size": "2.9 MB",
+    "createdBy": "David Brown"
+  },
+  {
+    "id": "6",
+    "name": "Customer Retention Analysis",
+    "type": "customer",
+    "generatedDate": "2024-10-10T16:20:00Z",
+    "status": "completed",
+    "size": "1.5 MB",
+    "createdBy": "Emily Davis"
+  },
+  {
+    "id": "7",
+    "name": "Revenue Breakdown - August 2024",
+    "type": "financial",
+    "generatedDate": "2024-09-01T10:30:00Z",
+    "status": "failed",
+    "size": "0 MB",
+    "createdBy": "Robert Wilson"
+  },
+  {
+    "id": "8",
+    "name": "Marketing Campaign Performance",
+    "type": "analytics",
+    "generatedDate": "2024-10-25T13:15:00Z",
+    "status": "completed",
+    "size": "2.2 MB",
+    "createdBy": "Lisa Anderson"
+  }
+]
+

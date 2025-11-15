@@ -1,0 +1,152 @@
+<div class="max-w-4xl" @slideInAnimation>
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <nav class="flex items-center text-sm text-gray-600">
+      <a routerLink="/dashboard/settings" class="hover:text-pink-600 transition-colors">
+        <i class="pi pi-arrow-left mr-2"></i>
+        Back to Settings
+      </a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <div class="flex items-center mb-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center mr-4">
+        <i class="pi pi-palette text-white text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Appearance Settings</h1>
+        <p class="text-gray-600 mt-1">Customize theme, language, and display preferences</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="space-y-6">
+    
+    <!-- Theme Settings -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Theme</h2>
+        <p class="text-sm text-gray-600 mt-1">Choose your preferred color scheme</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div 
+            *ngFor="let theme of themeOptions"
+            class="p-4 border-2 rounded-lg cursor-pointer transition-all hover:border-pink-400"
+            [class.border-pink-500]="settings().theme === theme.value"
+            [class.bg-pink-50]="settings().theme === theme.value"
+            [class.border-gray-200]="settings().theme !== theme.value"
+            (click)="settings().theme = theme.value"
+          >
+            <div class="text-center">
+              <i [class]="'pi ' + theme.icon + ' text-3xl mb-2'" 
+                 [class.text-pink-600]="settings().theme === theme.value"
+                 [class.text-gray-400]="settings().theme !== theme.value"></i>
+              <p class="font-medium text-gray-900">{{ theme.label }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language & Region -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Language & Region</h2>
+        <p class="text-sm text-gray-600 mt-1">Set your language and regional preferences</p>
+      </div>
+      
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-globe text-gray-400 mr-1"></i>
+            Language
+          </label>
+          <p-dropdown
+            [options]="languageOptions"
+            [(ngModel)]="settings().language"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select language"
+            styleClass="w-full"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">Choose your preferred interface language</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-clock text-gray-400 mr-1"></i>
+            Timezone
+          </label>
+          <p-dropdown
+            [options]="timezoneOptions"
+            [(ngModel)]="settings().timezone"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select timezone"
+            styleClass="w-full"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">Set your local timezone for accurate time display</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date & Time Format -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Date & Time Format</h2>
+        <p class="text-sm text-gray-600 mt-1">Customize how dates and times are displayed</p>
+      </div>
+      
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-calendar text-gray-400 mr-1"></i>
+            Date Format
+          </label>
+          <p-dropdown
+            [options]="dateFormatOptions"
+            [(ngModel)]="settings().dateFormat"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select date format"
+            styleClass="w-full"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">Example: {{ getCurrentDateExample() }}</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-clock text-gray-400 mr-1"></i>
+            Time Format
+          </label>
+          <p-dropdown
+            [options]="timeFormatOptions"
+            [(ngModel)]="settings().timeFormat"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select time format"
+            styleClass="w-full"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">Example: {{ getCurrentTimeExample() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end space-x-3">
+      <app-button variant="secondary" routerLink="/dashboard/settings">
+        <i class="pi pi-times mr-2"></i>Cancel
+      </app-button>
+      <app-button variant="primary" icon="pi-check" (clicked)="saveChanges()">
+        Save Changes
+      </app-button>
+    </div>
+
+  </div>
+</div>
+

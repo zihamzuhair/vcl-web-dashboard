@@ -1,0 +1,146 @@
+<div class="max-w-4xl" @slideInAnimation>
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <nav class="flex items-center text-sm text-gray-600">
+      <a routerLink="/dashboard/settings" class="hover:text-red-600 transition-colors">
+        <i class="pi pi-arrow-left mr-2"></i>
+        Back to Settings
+      </a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <div class="flex items-center mb-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center mr-4">
+        <i class="pi pi-shield text-white text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Security Settings</h1>
+        <p class="text-gray-600 mt-1">Manage passwords and security preferences</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="space-y-6">
+    
+    <!-- Password Section -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Password</h2>
+        <p class="text-sm text-gray-600 mt-1">Change your password</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <h3 class="font-medium text-gray-900 mb-2">Change Password</h3>
+            <p class="text-sm text-gray-600">It's a good idea to use a strong password that you don't use elsewhere</p>
+            <div class="mt-4">
+              <p class="text-xs text-gray-500">Last changed: 30 days ago</p>
+            </div>
+          </div>
+          <app-button variant="primary" (clicked)="changePassword()">
+            <i class="pi pi-key mr-2"></i>Change Password
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-Factor Authentication -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Two-Factor Authentication</h2>
+        <p class="text-sm text-gray-600 mt-1">Add an extra layer of security</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center mb-2">
+              <h3 class="font-medium text-gray-900">Two-Factor Authentication</h3>
+              <span class="ml-3 px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700">Not Enabled</span>
+            </div>
+            <p class="text-sm text-gray-600">Protect your account with an additional security layer</p>
+            <div class="mt-4 space-y-2">
+              <div class="flex items-center text-sm text-gray-600">
+                <i class="pi pi-check text-green-600 mr-2"></i>
+                SMS verification
+              </div>
+              <div class="flex items-center text-sm text-gray-600">
+                <i class="pi pi-check text-green-600 mr-2"></i>
+                Authenticator app support
+              </div>
+            </div>
+          </div>
+          <app-button variant="primary" (clicked)="enable2FA()">
+            <i class="pi pi-shield mr-2"></i>Enable 2FA
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Active Sessions</h2>
+        <p class="text-sm text-gray-600 mt-1">Manage your active sessions</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div class="flex items-center">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mr-3">
+                <i class="pi pi-desktop text-blue-600"></i>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-900">Windows • Chrome</h4>
+                <p class="text-sm text-gray-600">New York, USA • Current session</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">Active</span>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div class="flex items-center">
+              <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center mr-3">
+                <i class="pi pi-mobile text-purple-600"></i>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-900">iPhone • Safari</h4>
+                <p class="text-sm text-gray-600">New York, USA • 2 hours ago</p>
+              </div>
+            </div>
+            <button class="text-red-600 hover:text-red-700 text-sm font-medium">Revoke</button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <app-button variant="secondary" (clicked)="viewSessions()">
+            <i class="pi pi-list mr-2"></i>View All Sessions
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Recommendations -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+      <div class="flex items-start">
+        <i class="pi pi-info-circle text-blue-600 text-xl mr-3 mt-0.5"></i>
+        <div>
+          <h3 class="font-semibold text-blue-900 mb-2">Security Recommendations</h3>
+          <ul class="space-y-2 text-sm text-blue-800">
+            <li>• Use a unique password that you don't use anywhere else</li>
+            <li>• Enable two-factor authentication for extra security</li>
+            <li>• Review your active sessions regularly</li>
+            <li>• Never share your password with anyone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

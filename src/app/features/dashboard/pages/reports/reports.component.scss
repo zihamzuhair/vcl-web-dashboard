@@ -1,0 +1,80 @@
+// Reports page specific styles
+
+/* PrimeNG DataTable styles for Reports page */
+:host ::ng-deep {
+  .p-datatable .p-datatable-thead > tr > th {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding: 1rem !important;
+  }
+
+  .p-datatable .p-datatable-tbody > tr {
+    background-color: white !important;
+  }
+
+  .p-datatable .p-datatable-tbody > tr > td {
+    padding: 1rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .p-datatable .p-datatable-tbody > tr:hover {
+    background-color: #f8fafc !important;
+  }
+
+  .p-datatable .p-datatable-header {
+    background: white !important;
+    border: none !important;
+    padding: 1rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .p-datatable .p-sortable-column:not(.p-highlight):hover {
+    background-color: #f1f5f9 !important;
+  }
+
+  .p-datatable .p-sortable-column.p-highlight {
+    background-color: #f1f5f9 !important;
+    color: #3b82f6 !important;
+  }
+
+  .p-paginator {
+    background: white !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 1rem !important;
+  }
+
+  .p-paginator .p-paginator-pages .p-paginator-page {
+    min-width: 2.5rem !important;
+    height: 2.5rem !important;
+    border-radius: 0.375rem !important;
+    margin: 0 0.125rem !important;
+  }
+
+  .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background: #3b82f6 !important;
+    color: white !important;
+  }
+
+  .p-input-icon-left > .p-inputtext {
+    padding-left: 2.5rem !important;
+  }
+
+  .p-input-icon-left > i {
+    left: 0.75rem !important;
+    color: #6b7280 !important;
+  }
+}
+
+/* Responsive table styles */
+@media (max-width: 768px) {
+  :host ::ng-deep {
+    .p-datatable .p-datatable-thead > tr > th,
+    .p-datatable .p-datatable-tbody > tr > td {
+      padding: 0.5rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
+}
+

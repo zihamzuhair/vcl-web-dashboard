@@ -1,0 +1,214 @@
+<div class="max-w-4xl" @slideInAnimation>
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <nav class="flex items-center text-sm text-gray-600">
+      <a routerLink="/dashboard/settings" class="hover:text-indigo-600 transition-colors">
+        <i class="pi pi-arrow-left mr-2"></i>
+        Back to Settings
+      </a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <div class="flex items-center mb-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center mr-4">
+        <i class="pi pi-lock text-white text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Privacy Settings</h1>
+        <p class="text-gray-600 mt-1">Control your privacy and data sharing preferences</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="space-y-6">
+    
+    <!-- Profile Privacy -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Profile Privacy</h2>
+        <p class="text-sm text-gray-600 mt-1">Control who can see your profile information</p>
+      </div>
+      
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-eye text-gray-400 mr-1"></i>
+            Profile Visibility
+          </label>
+          <p-dropdown
+            [options]="visibilityOptions"
+            [(ngModel)]="settings().profileVisibility"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select visibility"
+            styleClass="w-full md:w-64"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">Who can view your profile</p>
+        </div>
+
+        <div class="space-y-4 pt-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-envelope text-blue-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Show Email Address</h4>
+                <p class="text-sm text-gray-600">Display email on your public profile</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().showEmail"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-phone text-green-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Show Phone Number</h4>
+                <p class="text-sm text-gray-600">Display phone on your public profile</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().showPhone"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-chart-line text-purple-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Show Activity Status</h4>
+                <p class="text-sm text-gray-600">Let others see when you're active</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().showActivity"></p-inputSwitch>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data & Privacy -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Data & Privacy</h2>
+        <p class="text-sm text-gray-600 mt-1">Manage how your data is used</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-globe text-blue-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Search Engine Indexing</h4>
+                <p class="text-sm text-gray-600">Allow search engines to index your profile</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().allowIndexing"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-database text-orange-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Data Collection</h4>
+                <p class="text-sm text-gray-600">Allow us to collect usage data</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().dataCollection"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-star text-yellow-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Personalization</h4>
+                <p class="text-sm text-gray-600">Use data to personalize your experience</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().personalization"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-share-alt text-red-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Third-Party Sharing</h4>
+                <p class="text-sm text-gray-600">Share data with partner services</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().thirdPartySharing"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-chart-bar text-teal-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Analytics Tracking</h4>
+                <p class="text-sm text-gray-600">Help us improve with analytics</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().analyticsTracking"></p-inputSwitch>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Rights -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Your Data Rights</h2>
+        <p class="text-sm text-gray-600 mt-1">Exercise your privacy rights</p>
+      </div>
+      
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
+          <div class="flex-1">
+            <h3 class="font-medium text-gray-900 mb-2">Download Privacy Report</h3>
+            <p class="text-sm text-gray-600">Get a detailed report of how your data is being used</p>
+          </div>
+          <app-button variant="secondary" (clicked)="downloadPrivacyReport()">
+            <i class="pi pi-download mr-2"></i>Download
+          </app-button>
+        </div>
+
+        <div class="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
+          <div class="flex-1">
+            <h3 class="font-medium text-gray-900 mb-2">Data Requests</h3>
+            <p class="text-sm text-gray-600">View and manage your data access requests</p>
+          </div>
+          <app-button variant="secondary" (clicked)="manageDataRequests()">
+            <i class="pi pi-list mr-2"></i>Manage
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+      <div class="flex items-start">
+        <i class="pi pi-shield text-blue-600 text-xl mr-3 mt-0.5"></i>
+        <div>
+          <h3 class="font-semibold text-blue-900 mb-2">Privacy Information</h3>
+          <p class="text-sm text-blue-800 mb-3">
+            We take your privacy seriously. Your data is encrypted and stored securely. We will never sell your personal information to third parties.
+          </p>
+          <a href="#" class="text-sm text-blue-600 hover:text-blue-800 font-medium underline">
+            Read our full Privacy Policy →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end space-x-3">
+      <app-button variant="secondary" routerLink="/dashboard/settings">
+        <i class="pi pi-times mr-2"></i>Cancel
+      </app-button>
+      <app-button variant="primary" icon="pi-check" (clicked)="saveChanges()">
+        Save Changes
+      </app-button>
+    </div>
+
+  </div>
+</div>
+

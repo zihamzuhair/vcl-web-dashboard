@@ -1,0 +1,121 @@
+<div class="max-w-6xl" @fadeAnimation>
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Settings</h1>
+    <p class="text-gray-600 mt-2">Manage your account settings and preferences</p>
+  </div>
+
+  <!-- Settings Tiles Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <!-- Profile Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-blue-400 transition-all"
+      routerLink="/dashboard/settings/profile"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-user text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">Profile</h2>
+        <p class="text-gray-600 text-sm mb-4">Manage your personal information and account details</p>
+        <div class="flex items-center justify-center text-blue-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-purple-400 transition-all"
+      routerLink="/dashboard/settings/notifications"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-bell text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">Notifications</h2>
+        <p class="text-gray-600 text-sm mb-4">Control how and when you receive notifications</p>
+        <div class="flex items-center justify-center text-purple-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appearance Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-pink-400 transition-all"
+      routerLink="/dashboard/settings/appearance"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-palette text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-pink-600 transition-colors">Appearance</h2>
+        <p class="text-gray-600 text-sm mb-4">Customize theme, language, and preferences</p>
+        <div class="flex items-center justify-center text-pink-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-red-400 transition-all"
+      routerLink="/dashboard/settings/security"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-shield text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">Security</h2>
+        <p class="text-gray-600 text-sm mb-4">Manage passwords and security settings</p>
+        <div class="flex items-center justify-center text-red-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-green-400 transition-all"
+      routerLink="/dashboard/settings/account"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-cog text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">Account</h2>
+        <p class="text-gray-600 text-sm mb-4">Manage account preferences and settings</p>
+        <div class="flex items-center justify-center text-green-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Tile -->
+    <div 
+      class="setting-tile bg-white rounded-xl shadow-sm border-2 border-gray-200 overflow-hidden cursor-pointer group hover:border-indigo-400 transition-all"
+      routerLink="/dashboard/settings/privacy"
+    >
+      <div class="p-8 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <i class="pi pi-lock text-white text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">Privacy</h2>
+        <p class="text-gray-600 text-sm mb-4">Control your privacy and data sharing options</p>
+        <div class="flex items-center justify-center text-indigo-600 font-medium text-sm group-hover:gap-2 transition-all">
+          <span>Configure</span>
+          <i class="pi pi-arrow-right text-xs ml-1 group-hover:ml-2 transition-all"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

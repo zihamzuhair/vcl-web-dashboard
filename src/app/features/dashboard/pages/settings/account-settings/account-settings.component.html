@@ -1,0 +1,203 @@
+<div class="max-w-4xl" @slideInAnimation>
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <nav class="flex items-center text-sm text-gray-600">
+      <a routerLink="/dashboard/settings" class="hover:text-green-600 transition-colors">
+        <i class="pi pi-arrow-left mr-2"></i>
+        Back to Settings
+      </a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <div class="flex items-center mb-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center mr-4">
+        <i class="pi pi-cog text-white text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Account Settings</h1>
+        <p class="text-gray-600 mt-1">Manage your account preferences and subscription</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="space-y-6">
+    
+    <!-- Account Information -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Account Information</h2>
+        <p class="text-sm text-gray-600 mt-1">View your account details</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+            <div class="flex items-center">
+              <span class="px-4 py-2 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-lg font-semibold">
+                Premium
+              </span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Member Since</label>
+            <p class="text-gray-900">January 15, 2024</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Account ID</label>
+            <p class="text-gray-900 font-mono text-sm">USR-2024-001234</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Storage Used</label>
+            <div>
+              <p class="text-gray-900">2.4 GB / 10 GB</p>
+              <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 24%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Preferences -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Account Preferences</h2>
+        <p class="text-sm text-gray-600 mt-1">Customize your account behavior</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-save text-blue-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Auto Save</h4>
+                <p class="text-sm text-gray-600">Automatically save your work</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().autoSave"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-download text-green-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Data Export</h4>
+                <p class="text-sm text-gray-600">Allow data export functionality</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().dataExport"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-code text-purple-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">API Access</h4>
+                <p class="text-sm text-gray-600">Enable API access for integrations</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().apiAccess"></p-inputSwitch>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center">
+              <i class="pi pi-star text-yellow-600 text-xl mr-3"></i>
+              <div>
+                <h4 class="font-medium text-gray-900">Beta Features</h4>
+                <p class="text-sm text-gray-600">Access experimental features</p>
+              </div>
+            </div>
+            <p-inputSwitch [(ngModel)]="settings().betaFeatures"></p-inputSwitch>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="pi pi-envelope text-gray-400 mr-1"></i>
+            Email Digest Frequency
+          </label>
+          <p-dropdown
+            [options]="emailDigestOptions"
+            [(ngModel)]="settings().emailDigest"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select frequency"
+            styleClass="w-full md:w-64"
+          ></p-dropdown>
+          <p class="text-xs text-gray-500 mt-1">How often you receive summary emails</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Management -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-lg font-semibold text-gray-900">Data Management</h2>
+        <p class="text-sm text-gray-600 mt-1">Manage your account data</p>
+      </div>
+      
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
+          <div class="flex-1">
+            <h3 class="font-medium text-gray-900 mb-2">Export Your Data</h3>
+            <p class="text-sm text-gray-600">Download a copy of all your account data</p>
+          </div>
+          <app-button variant="secondary" (clicked)="exportData()">
+            <i class="pi pi-download mr-2"></i>Export Data
+          </app-button>
+        </div>
+
+        <div class="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
+          <div class="flex-1">
+            <h3 class="font-medium text-gray-900 mb-2">API Keys</h3>
+            <p class="text-sm text-gray-600">Manage your API access keys</p>
+          </div>
+          <app-button variant="secondary">
+            <i class="pi pi-key mr-2"></i>Manage Keys
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="bg-white rounded-xl shadow-sm border-2 border-red-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-red-200 bg-red-50">
+        <h2 class="text-lg font-semibold text-red-900">Danger Zone</h2>
+        <p class="text-sm text-red-700 mt-1">Irreversible actions</p>
+      </div>
+      
+      <div class="p-6">
+        <div class="flex items-start justify-between p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div class="flex-1">
+            <h3 class="font-medium text-red-900 mb-2">Delete Account</h3>
+            <p class="text-sm text-red-700">Permanently delete your account and all associated data. This action cannot be undone.</p>
+          </div>
+          <button 
+            (click)="deleteAccount()"
+            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+          >
+            <i class="pi pi-trash mr-2"></i>Delete Account
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end space-x-3">
+      <app-button variant="secondary" routerLink="/dashboard/settings">
+        <i class="pi pi-times mr-2"></i>Cancel
+      </app-button>
+      <app-button variant="primary" icon="pi-check" (clicked)="saveChanges()">
+        Save Changes
+      </app-button>
+    </div>
+
+  </div>
+</div>
+
